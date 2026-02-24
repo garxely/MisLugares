@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
@@ -96,10 +97,27 @@ class VistaLugarActivity : AppCompatActivity() {
         lugarActual?.let { lugar ->
             supportActionBar?.title = lugar.nombre
             binding.textViewNombre.text = lugar.nombre
+
+            // Badge de tipo con color
             binding.textViewTipo.text = lugar.tipo.texto
-            binding.textDificultad.text = "Dificultad: ${lugar.dificultad}"
+            val tipoColor = getTipoColor(lugar.tipo)
+            binding.textViewTipo.backgroundTintList = ColorStateList.valueOf(tipoColor)
 
+            // Badge de dificultad (solo para senderismo/naturaleza)
+            if (lugar.tipo == TipoLugar.NATURALEZA || lugar.tipo == TipoLugar.SENDERISMO) {
+                binding.textDificultad.visibility = View.VISIBLE
+                val (textoDif, colorDif) = when (lugar.dificultad) {
+                    Dificultad.PRINCIPIANTE -> Pair("Principiante", ContextCompat.getColor(this, R.color.dificultad_principiante))
+                    Dificultad.INTERMEDIO   -> Pair("Intermedio",   ContextCompat.getColor(this, R.color.dificultad_intermedio))
+                    Dificultad.AVANZADO     -> Pair("Avanzado",     ContextCompat.getColor(this, R.color.dificultad_avanzado))
+                }
+                binding.textDificultad.text = textoDif
+                binding.textDificultad.backgroundTintList = ColorStateList.valueOf(colorDif)
+            } else {
+                binding.textDificultad.visibility = View.GONE
+            }
 
+            // Foto
             if (!lugar.fotoUri.isNullOrEmpty()) {
                 try {
                     val uri = Uri.parse(lugar.fotoUri)
@@ -112,6 +130,7 @@ class VistaLugarActivity : AppCompatActivity() {
                 binding.frameLayoutFoto.visibility = View.GONE
             }
 
+            // Dirección
             if (!lugar.direccion.isNullOrEmpty()) {
                 binding.textViewDireccion.text = lugar.direccion
                 binding.layoutDireccion.setOnClickListener { casosUsoLugar.verMapa(lugar) }
@@ -120,14 +139,16 @@ class VistaLugarActivity : AppCompatActivity() {
                 binding.layoutDireccion.visibility = View.GONE
             }
 
+            // Teléfono
             if (lugar.telefono != 0L) {
-                binding.textViewTelefono.text = "Tel: ${lugar.telefono}"
+                binding.textViewTelefono.text = lugar.telefono.toString()
                 binding.layoutTelefono.setOnClickListener { verificarPermisoLlamada(lugar) }
                 binding.layoutTelefono.visibility = View.VISIBLE
             } else {
                 binding.layoutTelefono.visibility = View.GONE
             }
 
+            // URL
             if (!lugar.url.isNullOrEmpty()) {
                 binding.textViewUrl.text = lugar.url
                 binding.layoutUrl.setOnClickListener { casosUsoLugar.verPgWeb(lugar) }
@@ -136,10 +157,13 @@ class VistaLugarActivity : AppCompatActivity() {
                 binding.layoutUrl.visibility = View.GONE
             }
 
-            binding.textViewComentario.text = lugar.comentario
-            binding.textViewFecha.text = DateFormat.getDateInstance(DateFormat.MEDIUM)
-                .format(Date(lugar.fecha))
+            // Comentario y fecha
+            binding.textViewComentario.text = lugar.comentario ?: "Sin descripción"
+            binding.textViewFecha.text = "Añadido: ${
+                DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(lugar.fecha))
+            }"
 
+            // Valoración
             binding.ratingBarValoracion.onRatingBarChangeListener = null
             binding.ratingBarValoracion.rating = lugar.valoracion
             binding.ratingBarValoracion.onRatingBarChangeListener =
@@ -160,15 +184,35 @@ class VistaLugarActivity : AppCompatActivity() {
         }
     }
 
+    private fun getTipoColor(tipo: TipoLugar): Int {
+        return ContextCompat.getColor(this, when (tipo) {
+            TipoLugar.RESTAURANTE -> R.color.tipo_restaurante
+            TipoLugar.BAR         -> R.color.tipo_bar
+            TipoLugar.COPAS       -> R.color.tipo_copas
+            TipoLugar.NATURALEZA  -> R.color.tipo_naturaleza
+            TipoLugar.SENDERISMO  -> R.color.tipo_senderismo
+            TipoLugar.COMPRAS     -> R.color.tipo_compras
+            TipoLugar.PARQUE      -> R.color.tipo_parque
+            TipoLugar.HOTEL       -> R.color.tipo_hotel
+            TipoLugar.DEPORTE     -> R.color.tipo_deporte
+            TipoLugar.EDUCACION   -> R.color.tipo_educacion
+            TipoLugar.ESPECTACULO -> R.color.tipo_espectaculo
+            TipoLugar.GASOLINERA  -> R.color.tipo_gasolinera
+            else                  -> R.color.tipo_otros
+        })
+    }
+
     private fun verificarPermisoLlamada(lugar: Lugar) {
         when {
-            ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED -> {
+            ContextCompat.checkSelfPermission(
+                this, Manifest.permission.CALL_PHONE
+            ) == PackageManager.PERMISSION_GRANTED -> {
                 casosUsoLugar.llamarTelefono(lugar)
             }
             shouldShowRequestPermissionRationale(Manifest.permission.CALL_PHONE) -> {
                 AlertDialog.Builder(this)
                     .setTitle("Permiso Necesario")
-                    .setMessage("Para realizar llamadas directamente, la aplicación necesita tu permiso.")
+                    .setMessage("Para realizar llamadas directamente, la app necesita tu permiso.")
                     .setPositiveButton("Aceptar") { _, _ ->
                         requestPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
                     }
@@ -183,10 +227,9 @@ class VistaLugarActivity : AppCompatActivity() {
 
     private fun mostrarDialogoConfirmarEliminarFoto() {
         if (lugarActual?.fotoUri.isNullOrEmpty()) return
-
         AlertDialog.Builder(this)
             .setTitle("Eliminar Foto")
-            .setMessage("¿Estás seguro de que deseas eliminar la foto de este lugar?")
+            .setMessage("¿Estás seguro de que deseas eliminar la foto?")
             .setPositiveButton("Eliminar") { _, _ -> eliminarFotoDelLugar() }
             .setNegativeButton("Cancelar", null)
             .setIcon(android.R.drawable.ic_dialog_alert)
@@ -217,7 +260,6 @@ class VistaLugarActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         val lugar = lugarActual ?: return super.onOptionsItemSelected(item)
-
         return when (item.itemId) {
             android.R.id.home -> { finish(); true }
             R.id.accion_compartir -> { casosUsoLugar.compartir(lugar); true }

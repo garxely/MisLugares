@@ -88,7 +88,7 @@ class MapaActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnInfoWi
             TipoLugar.RESTAURANTE -> R.drawable.ic_tipo_restaurante
             TipoLugar.HOTEL -> R.drawable.ic_tipo_hotel
             TipoLugar.COMPRAS -> R.drawable.ic_tipo_compras
-            TipoLugar.NATURALEZA -> R.drawable.ic_tipo_naturaleza
+            TipoLugar.NATURALEZA, TipoLugar.SENDERISMO -> R.drawable.ic_tipo_naturaleza
             TipoLugar.GASOLINERA -> R.drawable.ic_tipo_gasolinera
             else -> R.drawable.ic_tipo_otros
         }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Colores base heredados -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -7,4 +8,40 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta principal del app -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#003c8f</color>
+    <color name="primary_light">#5e92f3</color>
+    <color name="secondary">#00897B</color>
+    <color name="secondary_dark">#005B4F</color>
+    <color name="secondary_light">#4EBAAA</color>
+
+    <!-- Colores por tipo de lugar (barra lateral + badge) -->
+    <color name="tipo_restaurante">#E65100</color>
+    <color name="tipo_bar">#4E342E</color>
+    <color name="tipo_naturaleza">#1B5E20</color>
+    <color name="tipo_senderismo">#2E7D32</color>
+    <color name="tipo_compras">#1565C0</color>
+    <color name="tipo_parque">#388E3C</color>
+    <color name="tipo_hotel">#F57F17</color>
+    <color name="tipo_deporte">#0277BD</color>
+    <color name="tipo_educacion">#4A148C</color>
+    <color name="tipo_espectaculo">#880E4F</color>
+    <color name="tipo_gasolinera">#B71C1C</color>
+    <color name="tipo_copas">#6A1B9A</color>
+    <color name="tipo_otros">#546E7A</color>
+
+    <!-- Colores de dificultad -->
+    <color name="dificultad_principiante">#2E7D32</color>
+    <color name="dificultad_intermedio">#E65100</color>
+    <color name="dificultad_avanzado">#C62828</color>
+
+    <!-- Colores UI generales -->
+    <color name="surface">#FFFFFF</color>
+    <color name="background">#F0F4F8</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="divider">#E0E0E0</color>
 </resources>

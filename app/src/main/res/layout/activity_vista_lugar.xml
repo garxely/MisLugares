@@ -25,196 +25,311 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/background"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingBottom="24dp">
 
-            <TextView
-                android:id="@+id/textViewNombre"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceHeadline5"
-                tools:text="Nombre del Lugar" />
-
+            <!-- Sección de foto -->
             <FrameLayout
                 android:id="@+id/frameLayoutFoto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:visibility="gone"> <!-- Inicialmente oculto si no hay foto -->
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageViewFotoVista"
                     android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:scaleType="centerCrop"
+                    android:layout_height="220dp"
                     android:contentDescription="Foto del lugar"
-                    android:background="#DDDDDD"/>
+                    android:scaleType="centerCrop"
+                    android:background="@color/divider" />
 
                 <ImageButton
                     android:id="@+id/buttonEliminarFoto"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:layout_gravity="top|end"
                     android:layout_margin="8dp"
-                    android:src="@android:drawable/ic_menu_close_clear_cancel"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:background="@drawable/bg_badge_rounded"
+                    android:backgroundTint="#AA000000"
                     android:contentDescription="Eliminar foto"
-                    app:tint="?attr/colorError" /> <!-- O un color que destaque -->
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    app:tint="@color/white" />
             </FrameLayout>
 
-            <TextView
-                android:id="@+id/textViewTipo"
+            <!-- Tarjeta con información principal -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textAppearance="?attr/textAppearanceSubtitle1"
-                tools:text="Tipo de Lugar" />
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardBackgroundColor="@color/surface">
 
-            <!-- === INICIO DE CAMBIOS PARA DIRECCIÓN === -->
-            <TextView
-                android:id="@+id/textDificultad"
-                android:layout_width="359dp"
-
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Dificultad:"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/layoutDireccion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:background="?android:attr/selectableItemBackground"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:focusable="true"
-                android:clickable="true">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@android:drawable/ic_menu_myplaces"
-                    android:contentDescription="Icono de mapa"
-                    app:tint="?attr/colorControlNormal" />
-
-                <TextView
-                    android:id="@+id/textViewDireccion"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:textAppearance="?attr/textAppearanceBody1"
-                    tools:text="Dirección completa del lugar" />
-            </LinearLayout>
-            <!-- === FIN DE CAMBIOS PARA DIRECCIÓN === -->
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-            <!-- === INICIO DE CAMBIOS PARA TELÉFONO === -->
+                    <!-- Nombre -->
+                    <TextView
+                        android:id="@+id/textViewNombre"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceHeadline6"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold"
+                        tools:text="Nombre del Lugar" />
 
-            <LinearLayout
-                android:id="@+id/layoutTelefono"
+                    <!-- Fila de chips: Tipo + Dificultad -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/textViewTipo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_badge_rounded"
+                            android:paddingStart="12dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            tools:text="Restaurante" />
+
+                        <TextView
+                            android:id="@+id/textDificultad"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_badge_rounded"
+                            android:paddingStart="12dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            tools:text="Avanzado"
+                            tools:visibility="visible" />
+                    </LinearLayout>
+
+                    <!-- Valoración -->
+                    <RatingBar
+                        android:id="@+id/ratingBarValoracion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:numStars="5"
+                        android:stepSize="0.5"
+                        tools:rating="4.0" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tarjeta con información de contacto y ubicación -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_marginStart="12dp"
                 android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:background="?android:attr/selectableItemBackground"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:focusable="true"
-                android:clickable="true">
+                android:layout_marginEnd="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardBackgroundColor="@color/surface">
 
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@android:drawable/ic_menu_call"
-                    android:contentDescription="Icono de teléfono"
-                    app:tint="?attr/colorControlNormal"/>
-
-                <TextView
-                    android:id="@+id/textViewTelefono"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:textAppearance="?attr/textAppearanceBody1"
-                    tools:text="Teléfono: 123456789" />
-            </LinearLayout>
-            <!-- === FIN DE CAMBIOS PARA TELÉFONO === -->
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
 
+                    <!-- Dirección -->
+                    <LinearLayout
+                        android:id="@+id/layoutDireccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="10dp">
 
-            <!-- === INICIO DE CAMBIOS PARA URL === -->
-            <LinearLayout
-                android:id="@+id/layoutUrl"
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="Dirección"
+                            android:src="@android:drawable/ic_menu_myplaces"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            android:id="@+id/textViewDireccion"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:textAppearance="?attr/textAppearanceBody2"
+                            android:textColor="@color/text_primary"
+                            tools:text="Av. Constitución 817, Centro, Monterrey, NL" />
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="Abrir mapa"
+                            android:src="@android:drawable/ic_menu_directions"
+                            app:tint="?attr/colorSecondary" />
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="56dp"
+                        android:background="@color/divider" />
+
+                    <!-- Teléfono -->
+                    <LinearLayout
+                        android:id="@+id/layoutTelefono"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="10dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="Teléfono"
+                            android:src="@android:drawable/ic_menu_call"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            android:id="@+id/textViewTelefono"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:textAppearance="?attr/textAppearanceBody2"
+                            android:textColor="@color/text_primary"
+                            tools:text="Tel: 8183450909" />
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="56dp"
+                        android:background="@color/divider" />
+
+                    <!-- URL -->
+                    <LinearLayout
+                        android:id="@+id/layoutUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="10dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="Sitio web"
+                            android:src="@android:drawable/ic_menu_compass"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            android:id="@+id/textViewUrl"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:autoLink="web"
+                            android:textAppearance="?attr/textAppearanceBody2"
+                            android:textColor="?attr/colorPrimary"
+                            tools:text="https://www.ejemplo.com" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tarjeta de comentarios -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_marginStart="12dp"
                 android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:background="?android:attr/selectableItemBackground"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:focusable="true"
-                android:clickable="true">
+                android:layout_marginEnd="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardBackgroundColor="@color/surface">
 
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@android:drawable/ic_menu_compass"
-                    android:contentDescription="Icono de web"
-                    app:tint="?attr/colorControlNormal"/>
-
-                <TextView
-                    android:id="@+id/textViewUrl"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:autoLink="web"
-                    android:textAppearance="?attr/textAppearanceBody1"
-                    tools:text="URL: http://www.ejemplo.com" />
-            </LinearLayout>
-            <!-- === FIN DE CAMBIOS PARA URL === -->
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-            <TextView
-                android:id="@+id/textViewComentario"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textAppearance="?attr/textAppearanceBody1"
-                tools:text="Comentario o descripción larga del lugar." />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Descripción"
+                        android:textAppearance="?attr/textAppearanceSubtitle2"
+                        android:textColor="?attr/colorPrimary"
+                        android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/textViewFecha"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textAppearance="?attr/textAppearanceCaption"
-                tools:text="Fecha: dd/mm/yyyy" />
+                    <TextView
+                        android:id="@+id/textViewComentario"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingMultiplier="1.4"
+                        android:textAppearance="?attr/textAppearanceBody2"
+                        android:textColor="@color/text_primary"
+                        tools:text="Descripción del lugar aquí." />
 
-            <RatingBar
-                android:id="@+id/ratingBarValoracion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:isIndicator="true"
-                android:numStars="5"
-                android:stepSize="0.5"
-                tools:rating="3.5" />
+                    <TextView
+                        android:id="@+id/textViewFecha"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:drawablePadding="6dp"
+                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textColor="@color/text_secondary"
+                        tools:text="Añadido: 24 feb 2026" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

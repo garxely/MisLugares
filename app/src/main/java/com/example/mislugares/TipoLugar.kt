@@ -7,12 +7,19 @@ enum class TipoLugar(
     OTROS("Otros", 0),
     RESTAURANTE("Restaurante", 0),
     BAR("Bar", 0),
-    COPAS("Copas", 0),
+    COPAS("Copas/Antros", 0),
     ESPECTACULO("Espectáculo", 0),
     HOTEL("Hotel", 0),
-    COMPRAS("Compras", 0),
+    COMPRAS("Centro Comercial", 0),
     EDUCACION("Educación", 0),
     DEPORTE("Deporte", 0),
     NATURALEZA("Naturaleza", 0),
-    GASOLINERA("Gasolinera", 0);
+    GASOLINERA("Gasolinera", 0),
+    PARQUE("Parque", 0),
+    SENDERISMO("Senderismo y Camping", 0);
+
+    companion object {
+        fun tiposSenderismo() = listOf(NATURALEZA, SENDERISMO)
+        fun tiposLugaresInteres() = values().filter { it !in tiposSenderismo() }
+    }
 }

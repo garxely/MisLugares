@@ -1,11 +1,37 @@
 <resources>
     <string name="app_name">Mis Lugares</string>
     <string name="title_activity_vista_lugar">Detalles del Lugar</string>
+
+    <!-- Tipos de lugar -->
+    <string-array name="tipos_lugar">
+        <item>Otros</item>
+        <item>Restaurante</item>
+        <item>Bar</item>
+        <item>Copas/Antros</item>
+        <item>Espectáculo</item>
+        <item>Hotel</item>
+        <item>Centro Comercial</item>
+        <item>Educación</item>
+        <item>Deporte</item>
+        <item>Naturaleza</item>
+        <item>Gasolinera</item>
+        <item>Parque</item>
+        <item>Senderismo y Camping</item>
+    </string-array>
+
+    <!-- Dificultades -->
     <string-array name="dificultades">
         <item>Principiante</item>
         <item>Intermedio</item>
         <item>Avanzado</item>
     </string-array>
 
+    <!-- Navegación inferior -->
+    <string name="nav_lugares_interes">Lugares de Interés</string>
+    <string name="nav_senderismo">Senderismo</string>
 
+    <!-- Mensajes -->
+    <string name="sin_descripcion">Sin descripción</string>
+    <string name="sin_direccion">Sin dirección</string>
+    <string name="ordenar_por">Ordenar por:</string>
 </resources>
